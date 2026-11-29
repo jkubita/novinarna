@@ -89,7 +89,7 @@ function toBlocks(day, depth) {
   return blocks;
 }
 
-function render() {
+function render(minHourPx = 0) {
   const depth = Number(els.depth.value);
   const sites = (singleView() ? cols.slice(0, 1) : cols).map(siteById);
   const perSite = sites.map((s) => toBlocks(days[s.id], depth));
@@ -99,7 +99,8 @@ function render() {
   const now = Date.now();
   const t0 = all.length ? Math.min(...all.map((b) => b.start)) : slotStart(now);
   const t1 = all.length ? Math.max(...all.map((b) => b.end)) : slotStart(now) + SLOT;
-  const hourPx = (mobile.matches ? HOUR_PX_MOBILE : HOUR_PX)[depth] ?? 170;
+  const baseHourPx = (mobile.matches ? HOUR_PX_MOBILE : HOUR_PX)[depth] ?? 170;
+  const hourPx = Math.max(baseHourPx, minHourPx);
   const y = (t) => ((t - t0) / 3600000) * hourPx;
   const height = y(t1);
 
@@ -154,7 +155,31 @@ function render() {
 
   html.push(`</div></div>`);
   els.board.innerHTML = html.join("");
+
+  // Přizpůsobení obsahu: když se titulky do některého bloku nevejdou (jiné písmo,
+  // větší text v telefonu, dlouhé titulky), zvětší se výška hodiny tak, aby se
+  // vešly všechny. Časová osa tak zůstává rovnoměrná a nic se neořízne.
+  if (!minHourPx) {
+    let needed = hourPx;
+    for (const block of els.board.querySelectorAll(".block")) {
+      const hours = block.offsetHeight / hourPx;
+      const content = block.querySelector(".block-content");
+      if (hours > 0 && content) needed = Math.max(needed, (content.scrollHeight + 6) / hours);
+    }
+    if (needed > hourPx + 1) render(Math.ceil(needed));
+  }
 }
+
+// Zalomení titulků závisí na šířce okna a načteném písmu, proto po změně znovu přepočítat.
+let resizeTimer;
+let lastWidth = window.innerWidth;
+window.addEventListener("resize", () => {
+  if (window.innerWidth === lastWidth) return; // na mobilu se výška mění i při posouvání (lišta prohlížeče)
+  lastWidth = window.innerWidth;
+  clearTimeout(resizeTimer);
+  resizeTimer = setTimeout(() => els.board.querySelector(".timeline") && render(), 200);
+});
+document.fonts?.ready.then(() => els.board.querySelector(".timeline") && render());
 
 function showDetail(siteId, idx) {
   const site = siteById(siteId);
