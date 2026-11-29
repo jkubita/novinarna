@@ -91,7 +91,7 @@ function toBlocks(day, depth) {
 
 function render(minHourPx = 0) {
   const depth = Number(els.depth.value);
-  const sites = (singleView() ? cols.slice(0, 1) : cols).map(siteById);
+  const sites = visibleCols().map(siteById);
   const perSite = sites.map((s) => toBlocks(days[s.id], depth));
   const all = perSite.flat();
 
@@ -206,8 +206,12 @@ function showDetail(siteId, idx) {
 }
 
 /** Načte data zobrazených médií, která pro aktuální den ještě nemáme. */
+// Stahují se jen data zobrazených médií (v režimu jednoho sloupce jen jedno).
+// Ostatní se dotáhnou až ve chvíli, kdy je čtenář vybere.
+const visibleCols = () => (singleView() ? cols.slice(0, 1) : cols);
+
 async function ensureLoaded() {
-  const missing = cols.filter((id) => !(id in days));
+  const missing = visibleCols().filter((id) => !(id in days));
   const loaded = await Promise.all(missing.map((id) => getJson(`${DATA}/${date}/${id}.json`).catch(() => null)));
   missing.forEach((id, i) => { days[id] = loaded[i]; });
 }
@@ -257,7 +261,7 @@ async function init() {
     if (key) els.board.querySelectorAll(`.item[data-key="${CSS.escape(key)}"]`).forEach((n) => n.classList.add("hl"));
     hl = key;
   });
-  mobile.addEventListener("change", () => { markSingle(); render(); });
+  mobile.addEventListener("change", async () => { markSingle(); await ensureLoaded(); render(); });
   // Výběr média ve sloupci. Když už je médium v jiném sloupci, sloupce se prohodí.
   document.addEventListener("change", async (e) => {
     const sel = e.target.closest("select[data-col]");
