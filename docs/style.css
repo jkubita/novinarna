@@ -313,3 +313,22 @@ body.page .logo a { color: inherit; text-decoration: none; }
   .article { margin-top: 24px; font-size: 17px; }
   .article h1 { font-size: 28px; }
 }
+
+/* Archiv po dnech a statický přehled na úvodní stránce (pro vyhledávače a bez JavaScriptu). */
+.archive .crumbs { margin: 0 0 8px; font: 13px/1.4 var(--ui); color: var(--muted); }
+.archive .crumbs a { color: inherit; }
+.archive .lead { color: var(--muted); }
+.arch-nav { display: flex; justify-content: space-between; gap: 12px; margin: 18px 0; font: 14px/1.4 var(--ui); }
+.arch-site { margin: 26px 0; padding-top: 10px; border-top: 3px solid var(--site); }
+.arch-site h2 { margin: 0 0 8px; font: 700 21px/1.2 var(--font); }
+.arch-note { margin: 0 0 6px; font: italic 13px/1.4 var(--ui); color: var(--muted); }
+.arch-list { margin: 0; padding-left: 0; list-style: none; }
+.arch-list li { margin: 0 0 8px; font-size: 16px; line-height: 1.4; }
+.arch-list time { display: inline-block; min-width: 92px; font: 600 12px/1.4 var(--ui); color: var(--muted); font-variant-numeric: tabular-nums; }
+.arch-list a { color: inherit; text-decoration: none; }
+.arch-list a:hover { text-decoration: underline; }
+.arch-top { font: 600 11px/1 var(--ui); padding: 2px 6px; border-radius: 4px; background: var(--site); color: #fff; vertical-align: 2px; }
+.arch-days { columns: 2 220px; padding-left: 18px; font-size: 16px; }
+.static-home { max-width: min(760px, 100vw); margin: 0 auto; padding: 0 16px; box-sizing: border-box; }
+.static-title { font: 700 22px/1.2 var(--font); margin: 8px 0 0; }
+.page-foot { max-width: 680px; margin: 0 auto; }

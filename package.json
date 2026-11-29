@@ -8,7 +8,8 @@
     "node": ">=20"
   },
   "scripts": {
-    "scrape": "node src/scrape.js",
+    "scrape": "node src/scrape.js && node src/pages.js",
+    "pages": "node src/pages.js",
     "check": "node src/scrape.js --dry-run",
     "serve": "node src/serve.js",
     "test": "node --test test/*.test.js"
