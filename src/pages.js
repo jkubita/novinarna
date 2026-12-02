@@ -187,7 +187,7 @@ ${ds.map((d) => `      <li><a href="${d}.html">${esc(fmtLong(d))}</a></li>`).joi
   };
   return layout({
     title: "Archiv titulních stran českých zpravodajských webů | Novinárna",
-    description: "Co bylo den po dni hlavní zprávou na titulních stranách iDNES.cz, Novinek, Hospodářských novin, Seznam Zpráv, Deníku N, Aktuálně.cz, Blesku, ČT24 a iROZHLAS.",
+    description: "Co bylo den po dni hlavní zprávou na titulních stranách iDNES.cz, Novinek, Hospodářských novin, Seznam Zpráv, Deníku N, Aktuálně.cz, E15, Blesku, ČT24 a iROZHLAS.",
     canonical: url,
     body,
     jsonLd,

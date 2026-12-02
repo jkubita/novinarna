@@ -174,3 +174,13 @@ test("iROZHLAS: RSS kanál, odkazy na články včetně podrubrik", () => {
   assert.deepEqual(res.map((a) => a.headline), ["Rusko poškodilo dvě školy v Kremenčuku", "Nová kniha o zámku Konopiště"]);
   assert.equal(res[0].perex, "Útok si vyžádal čtyři zraněné.");
 });
+
+test("E15: titulek z atributu title, rubriky se ignorují", () => {
+  const html = `<body>
+    <h3 class="article-card__title"><a class="article-card__title-link" href="https://www.e15.cz/byznys/finance-a-bankovnictvi/dluhy-cechu-na-spotrebu-1437735" title="Dluhy Čechů na spotřebu poskočily o rekordních 50 miliard">Dluhy Čechů na spotřebu poskočily o rekordních 50 miliard</a></h3>
+    <a href="https://www.e15.cz/byznys/odesel-vestec-z-omahy-1437730" title="Odešel Věštec z Omahy"><img alt=""></a>
+    <a href="https://www.e15.cz/byznys/autoprumysl">Český a evropský autoprůmysl a jeho budoucnost</a>
+  </body>`;
+  const res = extractArticles(html, getSite("e15"));
+  assert.deepEqual(res.map((a) => a.headline), ["Dluhy Čechů na spotřebu poskočily o rekordních 50 miliard", "Odešel Věštec z Omahy"]);
+});

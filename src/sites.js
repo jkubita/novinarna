@@ -100,6 +100,16 @@ export const SITES = [
     color: "#0b4ea2",
   },
   {
+    id: "e15",
+    name: "E15",
+    url: "https://www.e15.cz/",
+    // https://www.e15.cz/byznys/finance-a-bankovnictvi/nazev-clanku-1437735
+    article: /^https?:\/\/(www\.)?e15\.cz\/[a-z0-9-]+(\/[a-z0-9-]+)*-\d{6,8}\/?$/i,
+    // titulek je čistě v atributu title odkazu (vedle bývá rubrika nebo štítek)
+    titleAttr: true,
+    color: "#00a0e1",
+  },
+  {
     id: "irozhlas",
     // RSS řadí podle času vydání, ne podle titulní strany, proto „nejnovější“.
     name: "iROZHLAS – nejnovější",
