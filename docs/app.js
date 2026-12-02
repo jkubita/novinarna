@@ -147,8 +147,9 @@ function render(minHourPx = 0) {
     let prevTop = [];
     for (const b of perSite[i]) {
       html.push(`<section class="block" style="top:${y(b.start)}px;height:${y(b.end) - y(b.start)}px"><div class="block-content">`);
-      const src = b.source === "rss" ? ` · <span class="src" title="Titulní stranu nešlo stáhnout, články jsou z RSS kanálu seřazené podle času vydání, ne podle důležitosti.">nejnovější z RSS</span>` : "";
-      html.push(`<div class="when">${fmtTime.format(b.start)}–${fmtTime.format(b.end)}${src}</div>`);
+      // Čas bloku je vidět na ose vlevo, nad titulky se už neopakuje.
+      // Zůstává jen upozornění u médií, jejichž zprávy jsou z RSS (řazené podle času vydání).
+      if (b.source === "rss") html.push(`<div class="when"><span class="src" title="Články jsou z RSS kanálu seřazené podle času vydání, ne podle důležitosti na titulní straně.">nejnovější z RSS</span></div>`);
       b.top.forEach((idx, rank) => {
         const a = day.articles[idx];
         const fresh = !prevTop.includes(idx);
