@@ -42,6 +42,16 @@ function loadCols() {
 function saveCols() {
   try { localStorage.setItem(STORE_KEY, JSON.stringify(cols)); } catch {}
 }
+/** Barva textu na podkladu v barvě média: na světlých barvách (např. žlutá) tmavá, jinak bílá. */
+function inkFor(hex) {
+  const n = parseInt(hex.slice(1), 16);
+  const [r, g, b] = [n >> 16, (n >> 8) & 255, n & 255].map((v) => {
+    v /= 255;
+    return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
+  });
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.4 ? "#1b1b1b" : "#fff";
+}
+const siteStyle = (s) => `--site:${s.color};--site-ink:${inkFor(s.color)}`;
 const siteById = (id) => index.sites.find((s) => s.id === id);
 
 async function getJson(path) {
@@ -110,7 +120,7 @@ function render(minHourPx = 0) {
   // jinak jako záhlaví sloupců (lepí se k hornímu okraji okna).
   const headHtml = (s, i) => {
     const opts = index.sites.map((o) => `<option value="${o.id}"${o.id === s.id ? " selected" : ""}>${esc(o.name)}</option>`).join("");
-    return `<div class="head" style="--site:${s.color}">`
+    return `<div class="head" style="${siteStyle(s)}">`
       + `<div class="row"><label class="pick"><span class="name">${esc(s.name)}</span><select data-col="${i}" aria-label="Vybrat médium">${opts}</select></label>`
       + `<a class="visit" href="${esc(s.url)}" target="_blank" rel="noopener" title="Otevřít ${esc(s.name)}" aria-label="Otevřít ${esc(s.name)}">↗</a></div></div>`;
   };
@@ -129,7 +139,7 @@ function render(minHourPx = 0) {
 
   sites.forEach((s, i) => {
     const day = days[s.id];
-    html.push(`<div class="lane" style="--site:${s.color}">`);
+    html.push(`<div class="lane" style="${siteStyle(s)}">`);
     if (!perSite[i].length) {
       html.push(`<p class="lane-empty">Pro tento den zatím bez dat.</p></div>`);
       return;

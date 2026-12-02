@@ -32,7 +32,7 @@ export const SITES = [
     // https://www.idnes.cz/zpravy/domaci/nazev-clanku.A261121_093512_domaci_abc
     article: /^https?:\/\/([a-z0-9-]+\.)*idnes\.cz\/.*\.A\d{6}_\d{6}_[a-z0-9_-]+/i,
     exclude: /\/(foto|video|diskuse)(\/|$)|[?&]tema=/i,
-    color: "#e30613",
+    color: "#ef4b3f",
   },
   {
     id: "novinky",
@@ -40,7 +40,7 @@ export const SITES = [
     url: "https://www.novinky.cz/",
     // https://www.novinky.cz/clanek/domaci-nazev-clanku-40501234
     article: /^https?:\/\/(www\.)?novinky\.cz\/clanek\/[a-z0-9-]+-\d{6,}\/?$/i,
-    color: "#c8102e",
+    color: "#b8121f",
   },
   {
     id: "hn",
@@ -48,7 +48,7 @@ export const SITES = [
     url: "https://hn.cz/",
     // https://domaci.hn.cz/c1-67543210-nazev-clanku, https://archiv.hn.cz/c1-...
     article: /^https?:\/\/([a-z0-9-]+\.)*(hn|ihned)\.cz\/c1-\d{6,}-[a-z0-9-]+/i,
-    color: "#1d4f91",
+    color: "#1f4e9c",
   },
   {
     id: "seznamzpravy",
@@ -59,7 +59,7 @@ export const SITES = [
     // Menu (např. „Mapa ortopedů“) a proužek doporučených článků jsou v HTML před hlavním
     // článkem (ogm-top-story), takže by se tvářily jako nejdůležitější.
     strip: '[class*="ribbon"], [data-dot="ogm-horizontal-timeline"]',
-    color: "#cc0000",
+    color: "#e8710a",
   },
   {
     id: "denikn",
@@ -68,7 +68,7 @@ export const SITES = [
     // https://denikn.cz/1612345/nazev-clanku/
     article: /^https?:\/\/(www\.)?denikn\.cz\/\d{5,}\/[a-z0-9-]+\/?$/i,
     exclude: /denikn\.cz\/(minuta|autor|tag|cast)\//i,
-    color: "#111111",
+    color: "#6b6f76",
   },
   {
     id: "aktualne",
@@ -77,7 +77,7 @@ export const SITES = [
     // https://zpravy.aktualne.cz/domaci/nazev-clanku/r~0123456789abcdef0123456789abcdef/
     // (l~… jsou online reportáže, ty bývají hlavním článkem taky)
     article: /^https?:\/\/([a-z0-9-]+\.)*aktualne\.cz\/.*\/[rl]~[0-9a-f]{20,}\/?$/i,
-    color: "#ef7d00",
+    color: "#2b95e0",
   },
   {
     id: "blesk",
@@ -88,7 +88,7 @@ export const SITES = [
     // rubrika Rádce nese placené (native) články
     exclude: /blesk\.cz\/clanek\/radce\//i,
     titleAttr: true,
-    color: "#e4002b",
+    color: "#f5c400",
   },
   {
     id: "ct24",
@@ -97,7 +97,7 @@ export const SITES = [
     // https://ct24.ceskatelevize.cz/clanek/domaci/nazev-clanku-379831
     article: /^https?:\/\/ct24\.ceskatelevize\.cz\/clanek\/[a-z0-9-]+\/[a-z0-9-]+-\d{5,}\/?$/i,
     strip: ".wc-prefix",
-    color: "#0b4ea2",
+    color: "#0f8a6c",
   },
   {
     id: "e15",
@@ -107,7 +107,7 @@ export const SITES = [
     article: /^https?:\/\/(www\.)?e15\.cz\/[a-z0-9-]+(\/[a-z0-9-]+)*-\d{6,8}\/?$/i,
     // titulek je čistě v atributu title odkazu (vedle bývá rubrika nebo štítek)
     titleAttr: true,
-    color: "#00a0e1",
+    color: "#7b3fa6",
   },
   {
     id: "irozhlas",
@@ -120,7 +120,7 @@ export const SITES = [
     // dokud ČRo stahování nepovolí, bereme oficiální RSS kanál.
     feed: "https://www.irozhlas.cz/rss/irozhlas",
     feedOnly: true,
-    color: "#ed1c24",
+    color: "#d81b6a",
   },
 ];
 

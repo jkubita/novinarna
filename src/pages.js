@@ -17,7 +17,18 @@ const ROOT = fileURLToPath(new URL("../docs/", import.meta.url));
 const DATA = join(ROOT, "data");
 const SITE_URL = "https://novinarna.cz";
 const TOP = 3; // kolik prvních míst titulní strany archiv sleduje
-const CSS_V = "style.css?v=15";
+const CSS_V = "style.css?v=16";
+
+/** Barva textu na podkladu v barvě média: na světlých barvách (např. žlutá) tmavá, jinak bílá. */
+function inkFor(hex) {
+  const n = parseInt(hex.slice(1), 16);
+  const [r, g, b] = [n >> 16, (n >> 8) & 255, n & 255].map((v) => {
+    v /= 255;
+    return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
+  });
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.4 ? "#1b1b1b" : "#fff";
+}
+const siteStyle = (s) => `--site:${s.color};--site-ink:${inkFor(s.color)}`;
 
 const esc = (s) =>
   String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -123,7 +134,7 @@ function dayPage(date, sites, days, prev, next) {
     if (!items.length) continue;
     const rss = days[site.id].snapshots.some((s) => s.source === "rss");
     if (items[0]) firstHeadlines.push(items[0].article.headline);
-    sections.push(`    <section class="arch-site" style="--site:${site.color}">
+    sections.push(`    <section class="arch-site" style="${siteStyle(site)}">
       <h2>${esc(site.name)}</h2>${rss ? `\n      <p class="arch-note">Nejnovější zprávy z RSS kanálu, řazené podle času vydání.</p>` : ""}
       <ol class="arch-list">
 ${items
@@ -202,7 +213,7 @@ function homeStatic(date, sites, days) {
     const snap = day?.snapshots?.at(-1);
     if (!snap) continue;
     const items = snap.top.slice(0, TOP).map((i) => day.articles[i]).filter(Boolean);
-    rows.push(`      <section class="arch-site" style="--site:${site.color}">
+    rows.push(`      <section class="arch-site" style="${siteStyle(site)}">
         <h2>${esc(site.name)}</h2>
         <ol class="arch-list">
 ${items.map((a) => `          <li><a href="${esc(a.link)}">${esc(a.headline)}</a></li>`).join("\n")}
