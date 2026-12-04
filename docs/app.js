@@ -111,8 +111,9 @@ function render(minHourPx = 0) {
   const t1 = all.length ? Math.max(...all.map((b) => b.end)) : slotStart(now) + SLOT;
   const baseHourPx = (mobile.matches ? HOUR_PX_MOBILE : HOUR_PX)[depth] ?? 170;
   const hourPx = Math.max(baseHourPx, minHourPx);
-  const y = (t) => ((t - t0) / 3600000) * hourPx;
-  const height = y(t1);
+  // Nejnovější hodina je nahoře, starší pod ní: osa jde shora dolů proti času.
+  const y = (t) => ((t1 - t) / 3600000) * hourPx;
+  const height = y(t0);
 
   const html = [`<div class="timeline" style="--cols:${sites.length}">`];
 
@@ -134,7 +135,7 @@ function render(minHourPx = 0) {
 
   // Časová osa s hodinami.
   html.push(`<div class="axis">`);
-  for (let t = t0; t < t1; t += 3600000) html.push(`<div class="tick" style="top:${y(t)}px">${fmtTime.format(t)}</div>`);
+  for (let t = t1 - 3600000; t >= t0; t -= 3600000) html.push(`<div class="tick" style="top:${y(t + 3600000)}px">${fmtTime.format(t)}</div>`);
   html.push(`</div>`);
 
   sites.forEach((s, i) => {
@@ -146,7 +147,7 @@ function render(minHourPx = 0) {
     }
     let prevTop = [];
     for (const b of perSite[i]) {
-      html.push(`<section class="block" style="top:${y(b.start)}px;height:${y(b.end) - y(b.start)}px"><div class="block-content">`);
+      html.push(`<section class="block" style="top:${y(b.end)}px;height:${y(b.start) - y(b.end)}px"><div class="block-content">`);
       // Čas bloku je vidět na ose vlevo, nad titulky se už neopakuje.
       // Zůstává jen upozornění u médií, jejichž zprávy jsou z RSS (řazené podle času vydání).
       if (b.source === "rss") html.push(`<div class="when"><span class="src" title="Články jsou z RSS kanálu seřazené podle času vydání, ne podle důležitosti na titulní straně.">nejnovější z RSS</span></div>`);
