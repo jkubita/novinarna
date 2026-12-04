@@ -130,7 +130,8 @@ function dayPage(date, sites, days, prev, next) {
   const sections = [];
   const firstHeadlines = [];
   for (const site of sites) {
-    const items = topArticles(days[site.id]);
+    // Nejnovější nahoře, stejně jako na časové ose hlavní stránky.
+    const items = topArticles(days[site.id]).reverse();
     if (!items.length) continue;
     const rss = days[site.id].snapshots.some((s) => s.source === "rss");
     if (items[0]) firstHeadlines.push(items[0].article.headline);
@@ -151,7 +152,7 @@ ${items
   const body = `  <main class="article archive">
     <p class="crumbs"><a href="/">Novinárna</a> › <a href="/archiv/">Archiv</a> › ${fmtShort(date)}</p>
     <h1>Titulní strany ${fmtLong(date)}</h1>
-    <p class="lead">Titulky, které se ${fmtShort(date)} dostaly na první ${TOP} místa titulních stran českých zpravodajských webů, s časem, kdy tam byly. <a href="/#${date}">Zobrazit na časové ose</a>.</p>
+    <p class="lead">Titulky, které se ${fmtShort(date)} dostaly na první ${TOP} místa titulních stran českých zpravodajských webů, s časem, kdy tam byly, od nejnovějších. <a href="/#${date}">Zobrazit na časové ose</a>.</p>
 ${nav}
 ${sections.join("\n")}
 ${nav}
