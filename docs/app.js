@@ -100,6 +100,7 @@ function toBlocks(day, depth) {
 }
 
 function render(minHourPx = 0) {
+  if (!Number.isFinite(minHourPx)) minHourPx = 0;
   const depth = Number(els.depth.value);
   const sites = visibleCols().map(siteById);
   const perSite = sites.map((s) => toBlocks(days[s.id], depth));
@@ -110,7 +111,8 @@ function render(minHourPx = 0) {
   const t0 = all.length ? Math.min(...all.map((b) => b.start)) : slotStart(now);
   const t1 = all.length ? Math.max(...all.map((b) => b.end)) : slotStart(now) + SLOT;
   const baseHourPx = (mobile.matches ? HOUR_PX_MOBILE : HOUR_PX)[depth] ?? 170;
-  const hourPx = Math.max(baseHourPx, minHourPx);
+  // Pojistka: render() smí dostat jen číslo (např. ne událost z posluchače).
+  const hourPx = Number.isFinite(minHourPx) ? Math.max(baseHourPx, minHourPx) : baseHourPx;
   // Nejnovější hodina je nahoře, starší pod ní: osa jde shora dolů proti času.
   const y = (t) => ((t1 - t) / 3600000) * hourPx;
   const height = y(t0);
@@ -258,7 +260,7 @@ async function init() {
   els.day.addEventListener("change", () => go(els.day.value));
   els.prev.addEventListener("click", () => go(index.days[index.days.indexOf(els.day.value) - 1]));
   els.next.addEventListener("click", () => go(index.days[index.days.indexOf(els.day.value) + 1]));
-  els.depth.addEventListener("change", render);
+  els.depth.addEventListener("change", () => render());
   window.addEventListener("hashchange", () => loadDay(currentDay()));
 
   els.board.addEventListener("click", (e) => {
