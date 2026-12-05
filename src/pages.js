@@ -17,7 +17,7 @@ const ROOT = fileURLToPath(new URL("../docs/", import.meta.url));
 const DATA = join(ROOT, "data");
 const SITE_URL = "https://novinarna.cz";
 const TOP = 3; // kolik prvních míst titulní strany archiv sleduje
-const CSS_V = "style.css?v=16";
+const CSS_V = "style.css?v=17";
 
 /** Barva textu na podkladu v barvě média: na světlých barvách (např. žlutá) tmavá, jinak bílá. */
 function inkFor(hex) {
