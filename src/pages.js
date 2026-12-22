@@ -249,6 +249,13 @@ ${urls
 `;
 }
 
+/** Vloží statický přehled mezi značky v úvodní stránce. */
+export function replaceStatic(home, block) {
+  // Náhrada je funkce, ne řetězec: v řetězci mají znaky $&, $` a $' zvláštní význam
+  // a titulek, který je obsahuje, by stránku rozbil.
+  return home.replace(/<!-- static:start -->[\s\S]*?<!-- static:end -->/, () => block);
+}
+
 export async function buildPages() {
   const index = await readJson(join(DATA, "index.json"));
   if (!index) throw new Error("chybí docs/data/index.json");
@@ -273,7 +280,7 @@ export async function buildPages() {
 
   const homePath = join(ROOT, "index.html");
   const home = await readFile(homePath, "utf8");
-  const updated = home.replace(/<!-- static:start -->[\s\S]*?<!-- static:end -->/, homeStatic(today, sites, todayDays));
+  const updated = replaceStatic(home, homeStatic(today, sites, todayDays));
   if (updated === home && !home.includes("<!-- static:start -->")) throw new Error("index.html: chybí značky <!-- static:start/end -->");
   if (await writeIfChanged(homePath, updated)) changed++;
 

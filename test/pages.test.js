@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { topArticles } from "../src/pages.js";
+import { replaceStatic, topArticles } from "../src/pages.js";
 
 test("archiv: články z prvních míst v pořadí příchodu, s časy a nejlepším pořadím", () => {
   const H = 3600000;
@@ -19,4 +19,14 @@ test("archiv: články z prvních míst v pořadí příchodu, s časy a nejlep�
     ["C", 1, 3, 0],
   ]);
   assert.deepEqual(topArticles({ articles: [], snapshots: [] }), []);
+});
+
+test("úvodní stránka: znaky $ v titulku se vloží doslova a opakovaný běh stránku nezvětší", () => {
+  const home = "<main><!-- static:start -->staré<!-- static:end --></main>";
+  for (const headline of ["$&", "$`", "$'", "$$", "$1"]) {
+    const block = `<!-- static:start -->Cena ${headline} klesla<!-- static:end -->`;
+    const once = replaceStatic(home, block);
+    assert.equal(once, `<main>${block}</main>`);
+    assert.equal(replaceStatic(once, block), once);
+  }
 });
